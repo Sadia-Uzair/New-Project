@@ -1,0 +1,51 @@
+
+# Bundler
+/.bundle/
+/vendor/bundle/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+/config/master.key
+/config/credentials/*.key
+
+# Database files
+/db/*.sqlite3
+/db/*.sqlite3-*
+*.dump
+*.sql
+
+# Logs and temporary files
+/log/*
+!/log/.keep
+/tmp/*
+!/tmp/.keep
+!/tmp/pids/
+!/tmp/pids/.keep
+
+# Uploaded files
+/storage/*
+!/storage/.keep
+
+# Compiled assets
+/public/assets
+/public/packs
+/public/packs-test
+
+# Node dependencies
+/node_modules/
+
+# Debugging
+.byebug_history
+
+# Test coverage
+/coverage/
+
+# IDE and editor
+.idea/
+.vscode/
+
+# Operating system
+.DS_Store
+Thumbs.db
