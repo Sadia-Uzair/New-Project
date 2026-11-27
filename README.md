@@ -12,9 +12,11 @@ A multi-tenant sales and order assistant for Pakistani e-commerce businesses. Th
 
 ## Setup
 
-Select Ruby 3.4.13 with your Ruby version manager, then run:
+From a new terminal in the project directory, RVM reads `.ruby-version` automatically. If an already-open terminal still uses an older Ruby, refresh it once with `rvm use .`. Confirm the selected tools, then install dependencies and start Rails:
 
 ```sh
+ruby -v
+bundle -v
 bundle install
 bin/rails server
 ```
@@ -35,6 +37,16 @@ RSpec setup is tracked separately and is not part of KAN-13.
 
 - Replaced Rails 6.1.1 / Ruby 2.7.2 declarations with Rails 8.1.4.1 / Ruby 3.4.13.
 - Replaced the Webpacker and Turbolinks entry points with Importmap and Turbo.
+- Preserved Active Storage browser initialization through its Rails-provided ES module.
 - Removed Spring because the previous `bin/rails` Spring shim failed before Rails could boot.
 - Kept the existing SQLite database configuration unchanged; PostgreSQL migration is out of scope for this ticket.
 - `Gemfile.lock` records the resolved dependency set. Do not commit credentials, local environment files, or other secrets.
+
+### KAN-13 verification
+
+- `bundle check`: passed.
+- `bin/rails -v`: Rails 8.1.4.1.
+- Rails runner boot check: passed; reports the Asia/Karachi time zone and existing SQLite adapter.
+- `bin/rails zeitwerk:check`: passed.
+- `bin/rails assets:precompile`: passed, including the Importmap, Turbo, and Active Storage assets.
+- `bin/rails test`: 0 tests discovered, 0 assertions. The test scaffold currently provides no regression coverage.
